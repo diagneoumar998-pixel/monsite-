@@ -1,0 +1,280 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f5f7fa;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #0f172a;
+    z-index: 1000;
+}
+
+nav h1{
+    margin-left: 20px;
+    color: white;
+}
+
+nav span{
+    color: #c9a227;
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    margin-right: 20px;
+}
+
+nav a{
+    margin: 0 10px;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    background-color: #c9a227;
+    color: #0f172a;
+}
+
+/* ================= menu de bienvenue ================= */
+.pp{
+    height: 100vh;
+    background-image: url(facade.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 70px;
+    position: relative;
+}
+
+.pp::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.65);
+}
+
+.pp h1,
+.pp p{
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+.pp h1{
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.pp p{
+    font-size: 22px;
+}
+
+/* ================= GALERIE ================= */
+.gale{
+    background-color: #f5f7fa;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.gale h1{
+    color: #0f172a;
+    margin-bottom: 30px;
+}
+
+.gal{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gal div{
+    width: 320px;
+    margin: 15px;
+    background-color: white;
+    padding: 8px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.gal img{
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.gal img:hover{
+    transform: scale(1.05);
+}
+
+/* ================= CARTES IMMOBILIERES ================= */
+.carte{
+    background-color: #e5e7eb;
+    padding: 50px 0;
+    text-align: center;
+}
+
+.carte h1{
+    color: #0f172a;
+    margin-bottom: 30px;
+}
+
+.car{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.car div{
+    width: 300px;
+    margin: 20px;
+    background-color: white;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.car div:hover{
+    transform: translateY(-10px);
+}
+
+.car img{
+    width: 100%;
+    border-radius: 15px;
+}
+
+.car p{
+    margin: 10px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.car span{
+    color: #0f172a;
+    font-weight: bold;
+}
+
+/* ================= BOUTON ================= */
+button{
+    display: block;
+    margin: 15px auto 0;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    background-color: #c9a227;
+    color: #0f172a;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: #b8961f;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0;
+    background-color: #f5f7fa;
+}
+
+.forme{
+    width: 35%;
+    margin: 15px;
+}
+
+.maps{
+    width: 45%;
+    margin: 15px;
+}
+
+.maps iframe{
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+}
+
+form{
+    background-color: #e5e7eb;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.for{
+    display: flex;
+    flex-direction: column;
+}
+
+label{
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, textarea{
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+}
+textarea{
+    height: 90px;
+}
+
+input:focus,
+textarea:focus{
+    outline: none;
+    border: 2px solid #c9a227;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background-color: #020617;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 20px;
+}
+
+footer h3{
+    color: #c9a227;
+    margin-bottom: 10px;
+}
+
+footer ul{
+    list-style: none;
+}
+
+footer a{
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover{
+    color: #c9a227;
+}
+

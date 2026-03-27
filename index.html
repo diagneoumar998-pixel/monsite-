@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résidence Prestige — Location Immobilière au Sénégal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --or: #c9a227;
+  --or-clair: #e8c84a;
+  --nuit: #0f172a;
+  --blanc: #f8f6f1;
+  --texte: #334155;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Jost', sans-serif; scroll-behavior:smooth; background:var(--blanc); color:var(--texte); }
+
+/* ═══ NAVBAR ═══ */
+#mainNav {
+  position:fixed; top:0; left:0; width:100%;
+  z-index:1000; transition:all 0.45s ease; padding:0;
+}
+#mainNav::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:2px; background:linear-gradient(90deg,transparent,var(--or),transparent);
+}
+#mainNav.nav-transparent { background:transparent; border-bottom:1px solid rgba(255,255,255,0.08); }
+#mainNav.nav-solid { background:var(--nuit); box-shadow:0 4px 30px rgba(0,0,0,0.4); }
+
+.nav-inner {
+  display:flex; align-items:center; justify-content:space-between;
+  max-width:1280px; margin:0 auto; padding:0 48px; height:82px;
+}
+.nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.nav-logo-icon {
+  width:44px; height:44px; background:var(--or);
+  border-radius:6px; display:flex; align-items:center; justify-content:center;
+}
+.nav-logo-icon i { color:var(--nuit); font-size:1.25rem; }
+.nav-logo-text { display:flex; flex-direction:column; line-height:1.15; }
+.nav-logo-main { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:700; color:white; }
+.nav-logo-main span { color:var(--or); }
+.nav-logo-sub { font-size:0.62rem; color:rgba(201,162,39,0.8); letter-spacing:3.5px; text-transform:uppercase; }
+
+.nav-links { display:flex; align-items:center; gap:2px; list-style:none; margin:0; }
+.nav-links a {
+  color:rgba(255,255,255,0.8); text-decoration:none;
+  font-size:0.78rem; font-weight:500; letter-spacing:1.8px; text-transform:uppercase;
+  padding:8px 14px; border-radius:4px; transition:all 0.3s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:3px; left:50%; right:50%;
+  height:1px; background:var(--or); transition:all 0.35s;
+}
+.nav-links a:hover { color:white; }
+.nav-links a:hover::after { left:14px; right:14px; }
+
+.nav-resa-btn {
+  display:flex !important; align-items:center; gap:8px;
+  background:transparent !important; border:1px solid var(--or) !important;
+  color:var(--or) !important; border-radius:6px !important;
+  padding:8px 18px !important; font-size:0.75rem !important;
+  letter-spacing:1.5px; cursor:pointer; transition:all 0.3s;
+}
+.nav-resa-btn:hover { background:var(--or) !important; color:var(--nuit) !important; }
+.nav-resa-btn::after { display:none !important; }
+
+.badge-resa {
+  background:var(--or); color:var(--nuit); font-weight:700;
+  border-radius:50%; width:20px; height:20px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;
+}
+.nav-toggle {
+  display:none; background:none; border:1px solid rgba(255,255,255,0.3);
+  color:white; border-radius:4px; padding:6px 11px; cursor:pointer; font-size:1.15rem;
+}
+
+/* ═══ HERO ═══ */
+#accueil { position:relative; height:100vh; overflow:hidden; }
+
+.hero-slide {
+  position:absolute; inset:0; opacity:0;
+  transition:opacity 1.4s cubic-bezier(0.4,0,0.2,1);
+  z-index:0;
+}
+.hero-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+.hero-slide.active { opacity:1; z-index:1; }
+
+.hero-overlay {
+  position:absolute; inset:0; z-index:2;
+  background:linear-gradient(120deg,rgba(15,23,42,0.88) 0%,rgba(15,23,42,0.45) 55%,rgba(201,162,39,0.08) 100%);
+}
+.hero-overlay::before {
+  content:''; position:absolute; left:72px; top:22%; bottom:22%;
+  width:1px; background:linear-gradient(180deg,transparent,var(--or),transparent);
+}
+
+.hero-content {
+  position:absolute; inset:0; z-index:3;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:0 0 0 130px; max-width:820px;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:12px;
+  color:var(--or); font-size:0.7rem; letter-spacing:5px;
+  text-transform:uppercase; font-weight:600; margin-bottom:22px;
+}
+.hero-tag::before { content:''; width:45px; height:1px; background:var(--or); }
+
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,4.8vw,4.4rem);
+  font-weight:700; color:white; line-height:1.08; margin-bottom:20px;
+}
+.hero-title span { color:var(--or); }
+
+.hero-desc {
+  color:rgba(255,255,255,0.72); font-size:1rem; font-weight:300;
+  line-height:1.75; max-width:470px; margin-bottom:38px;
+}
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+
+.btn-hero-primary {
+  background:var(--or); color:var(--nuit); font-weight:700;
+  font-size:0.78rem; letter-spacing:2.5px; text-transform:uppercase;
+  padding:16px 38px; border-radius:5px; text-decoration:none; border:none;
+  transition:all 0.3s; cursor:pointer;
+}
+.btn-hero-primary:hover { background:var(--or-clair); color:var(--nuit); transform:translateY(-2px); box-shadow:0 14px 32px rgba(201,162,39,0.4); }
+
+.btn-hero-secondary {
+  background:transparent; color:white; font-weight:500;
+  font-size:0.78rem; letter-spacing:2.5px; text-transform:uppercase;
+  padding:15px 38px; border-radius:5px; border:1px solid rgba(255,255,255,0.4);
+  text-decoration:none; transition:all 0.3s; color:white;
+}
+.btn-hero-secondary:hover { border-color:white; background:rgba(255,255,255,0.07); color:white; }
+
+/* Stats */
+.hero-stats {
+  position:absolute; bottom:60px; left:130px; z-index:3;
+  display:flex; gap:50px;
+}
+.hero-stat-num {
+  font-family:'Cormorant Garamond',serif; font-size:2.4rem;
+  font-weight:700; color:var(--or); line-height:1;
+}
+.hero-stat-lbl {
+  font-size:0.68rem; letter-spacing:2.5px; text-transform:uppercase;
+  color:rgba(255,255,255,0.55); margin-top:4px;
+}
+
+/* Vignettes */
+.hero-vignette {
+  position:absolute; right:55px; top:50%;
+  transform:translateY(-50%); z-index:3;
+  display:flex; flex-direction:column; gap:12px;
+}
+.hero-vignette-item {
+  width:175px; height:98px; border-radius:8px; overflow:hidden;
+  cursor:pointer; border:2px solid rgba(255,255,255,0.15); transition:all 0.3s;
+}
+.hero-vignette-item.active-thumb { border-color:var(--or); }
+.hero-vignette-item img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* Badge */
+.hero-badge {
+  position:absolute; top:145px; right:270px; z-index:3;
+  background:rgba(15,23,42,0.88); border:1px solid rgba(201,162,39,0.5);
+  border-radius:12px; padding:14px 20px; backdrop-filter:blur(12px);
+  animation:float 3.5s ease-in-out infinite;
+}
+.hero-badge i { color:var(--or); font-size:1.5rem; }
+.hero-badge-title { font-size:0.72rem; color:rgba(255,255,255,0.55); margin-top:2px; }
+.hero-badge-val { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--or); }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-9px);} }
+
+/* Barre progression */
+.hero-progress { position:absolute; bottom:0; left:0; right:0; height:3px; background:rgba(255,255,255,0.08); z-index:3; }
+.hero-progress-bar { height:100%; background:linear-gradient(90deg,var(--or),var(--or-clair)); width:0; }
+
+/* Scroll cue */
+.hero-scroll {
+  position:absolute; bottom:50px; right:48px; z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;
+}
+.hero-scroll span { color:rgba(255,255,255,0.4); font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; writing-mode:vertical-rl; }
+.hero-scroll-line {
+  width:1px; height:50px;
+  background:linear-gradient(180deg,var(--or),transparent);
+  animation:scrollLine 1.5s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+/* ═══ SECTION COMMUNE ═══ */
+.section-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  color:var(--or); font-size:0.7rem; letter-spacing:4.5px;
+  text-transform:uppercase; font-weight:600; margin-bottom:8px;
+}
+.section-tag::before { content:''; width:32px; height:1px; background:var(--or); }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,3vw,2.7rem); font-weight:700; color:var(--nuit); margin-bottom:14px; }
+
+/* ═══ GALERIE ═══ */
+#galerie .img-hover { border-radius:14px; overflow:hidden; cursor:pointer; }
+#galerie .img-hover img { width:100%; height:250px; object-fit:cover; transition:transform 0.4s; border-radius:14px; display:block; }
+#galerie .img-hover:hover img { transform:scale(1.05); }
+#overlay { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:flex; justify-content:center; align-items:center; opacity:0; pointer-events:none; transition:0.3s; z-index:9999; }
+#overlay.active { opacity:1; pointer-events:auto; }
+#overlay img { max-width:80%; max-height:80%; border-radius:10px; }
+
+/* ═══ CARTES BIENS ═══ */
+.service-card {
+  position:relative; border-radius:16px; overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,0.09); background:white;
+  height:100%; display:flex; flex-direction:column;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.service-card:hover { transform:translateY(-7px); box-shadow:0 22px 55px rgba(0,0,0,0.14); }
+.service-card img { width:100%; height:200px; object-fit:cover; }
+.card-body-content { flex:1; display:flex; flex-direction:column; padding:18px; }
+.service-card h5 { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:700; color:var(--nuit); margin-bottom:3px; }
+.populaire-badge {
+  position:absolute; top:12px; left:12px;
+  background:var(--or); color:var(--nuit); font-weight:700;
+  padding:5px 13px; border-radius:20px; font-size:0.7rem; letter-spacing:1px; z-index:1;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+
+.desc-bien {
+  background:#f8f6f1; border-left:3px solid var(--or);
+  border-radius:0 8px 8px 0; padding:10px 13px; margin:10px 0;
+  text-align:left; font-size:0.82rem; color:#555;
+}
+.desc-bien .detail-item { display:flex; align-items:flex-start; gap:8px; margin-bottom:5px; }
+.desc-bien .detail-item i { color:var(--or); font-size:0.9rem; flex-shrink:0; margin-top:2px; }
+
+.btn-reserver {
+  background:var(--nuit); color:white; border:none;
+  font-weight:600; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase;
+  padding:12px 18px; border-radius:8px; transition:all 0.3s;
+  cursor:pointer; width:100%; margin-top:auto;
+}
+.btn-reserver:hover { background:var(--or); color:var(--nuit); }
+
+/* ═══ BOUTON WA ═══ */
+.btn-whatsapp {
+  background:#25D366; color:white; border:none;
+  font-weight:600; font-size:0.82rem; letter-spacing:2px; text-transform:uppercase;
+  padding:15px 35px; border-radius:8px; transition:all 0.3s; cursor:pointer;
+  display:inline-flex; align-items:center; gap:10px;
+}
+.btn-whatsapp:hover { background:#1da851; color:white; transform:translateY(-2px); box-shadow:0 10px 30px rgba(37,211,102,0.35); }
+
+/* ═══ CONTACT ═══ */
+#contact .contact-container { display:flex; gap:30px; justify-content:center; align-items:flex-start; flex-wrap:wrap; }
+.contact-form, .contact-map { flex:1; min-width:300px; max-width:600px; border-radius:16px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,0.15); }
+.contact-form { background:var(--nuit); padding:30px; display:flex; flex-direction:column; justify-content:space-between; color:white; }
+.contact-form h4 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--or); margin-bottom:4px; }
+.contact-form p { font-size:0.83rem; color:rgba(255,255,255,0.45); margin-bottom:14px; }
+.contact-form input, .contact-form textarea { background:rgba(255,255,255,0.05); border:1px solid rgba(201,162,39,0.35); padding:11px 15px; border-radius:8px; margin-bottom:10px; color:white; width:100%; font-family:'Jost',sans-serif; font-size:0.9rem; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color:var(--or); opacity:0.7; }
+.contact-form input:focus, .contact-form textarea:focus { outline:none; border-color:var(--or); background:rgba(255,255,255,0.08); }
+.contact-form button { background:var(--or); color:var(--nuit); border:none; font-weight:700; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; padding:14px; border-radius:8px; transition:0.3s; cursor:pointer; width:100%; }
+.contact-form button:hover { background:var(--or-clair); }
+.contact-map iframe { width:100%; height:100%; border:none; display:block; }
+
+/* ═══ TÉMOIGNAGES ═══ */
+#temoignages { background:var(--nuit); }
+#temoignages .carousel-item img { border:2px solid var(--or); }
+
+/* ═══ FOOTER ═══ */
+footer { background:#020617; color:white; padding:52px 20px 28px; }
+footer h5 { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--or); margin-bottom:14px; }
+footer a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.88rem; display:block; margin-bottom:8px; }
+footer a:hover { color:var(--or); }
+.footer-divider { border-color:rgba(255,255,255,0.08); margin:28px 0 18px; }
+.footer-bottom { font-size:0.78rem; color:rgba(255,255,255,0.3); text-align:center; }
+
+/* ═══ MODALS ═══ */
+#reservationModal .modal-header, #listeReservModal .modal-header { background:var(--nuit); border-bottom:1px solid rgba(201,162,39,0.25); }
+#reservationModal .modal-title, #listeReservModal .modal-title { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:white; }
+#reservationModal .btn-close, #listeReservModal .btn-close { filter:invert(1); }
+#reservationModal label { font-weight:600; font-size:0.8rem; color:var(--nuit); margin-top:10px; letter-spacing:0.5px; display:block; }
+#reservationModal input, #reservationModal select, #reservationModal textarea { border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; width:100%; margin-top:4px; font-family:'Jost',sans-serif; font-size:0.9rem; transition:0.2s; }
+#reservationModal input:focus, #reservationModal select:focus, #reservationModal textarea:focus { outline:none; border-color:var(--or); box-shadow:0 0 0 3px rgba(201,162,39,0.12); }
+#reservationModal .bien-recap { background:linear-gradient(135deg,#0f172a,#1e293b); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+#reservationModal .bien-recap h6 { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--or); margin-bottom:4px; }
+#reservationModal .bien-recap small { color:rgba(255,255,255,0.6); font-size:0.82rem; }
+#reservationModal .btn-confirmer { background:#25D366; color:white; border:none; font-weight:700; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; padding:14px; border-radius:8px; width:100%; margin-top:14px; transition:0.3s; cursor:pointer; }
+#reservationModal .btn-confirmer:hover { background:#1da851; box-shadow:0 8px 22px rgba(37,211,102,0.3); }
+#listeReservModal .resa-item { background:#f8f6f1; border-radius:10px; padding:14px 14px 14px 18px; margin-bottom:10px; border-left:4px solid var(--or); position:relative; }
+#listeReservModal .resa-item h6 { color:var(--nuit); font-weight:700; margin-bottom:4px; }
+#listeReservModal .resa-item small { color:#64748b; }
+#listeReservModal .resa-item .btn-del { background:none; border:none; color:#dc3545; cursor:pointer; position:absolute; top:12px; right:12px; font-size:1rem; padding:0; }
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){
+  .hero-vignette, .hero-badge { display:none; }
+  .hero-content { padding:0 60px; max-width:100%; }
+  .hero-stats { left:60px; }
+  .hero-overlay::before { display:none; }
+}
+@media(max-width:768px){
+  .nav-links { display:none; flex-direction:column; position:absolute; top:82px; left:0; right:0; background:var(--nuit); padding:10px 0; gap:0; }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:14px 24px; border-bottom:1px solid rgba(255,255,255,0.06); border-radius:0; }
+  .nav-links a::after { display:none; }
+  .nav-toggle { display:block; }
+  .nav-inner { padding:0 20px; }
+  .hero-content { padding:0 28px; }
+  .hero-stats { left:28px; gap:28px; bottom:40px; }
+  .hero-scroll { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="mainNav" class="nav-transparent">
+  <div class="nav-inner">
+    <a href="#accueil" class="nav-logo">
+      <div class="nav-logo-icon"><i class="bi bi-building"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-main">Résidence <span>Prestige</span></span>
+        <span class="nav-logo-sub">Location Immobilière · Sénégal</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#services">Nos Biens</a></li>
+      <li><a href="#temoignages">Avis Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href="#" class="nav-resa-btn" data-bs-toggle="modal" data-bs-target="#listeReservModal">
+          <i class="bi bi-calendar-check"></i>
+          Réservations
+          <span class="badge-resa" id="reservCount">0</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="accueil">
+
+  <!-- Slides (images Unsplash haute qualité — immobilier) -->
+  <div class="hero-slide active">
+    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1900&q=90&auto=format&fit=crop" alt="Villa avec piscine">
+  </div>
+  <div class="hero-slide">
+    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1900&q=90&auto=format&fit=crop" alt="Appartement moderne">
+  </div>
+  <div class="hero-slide">
+    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1900&q=90&auto=format&fit=crop" alt="Villa de luxe">
+  </div>
+  <div class="hero-slide">
+    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1900&q=90&auto=format&fit=crop" alt="Résidence luxueuse">
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <!-- Contenu -->
+  <div class="hero-content">
+    <div class="hero-tag">Location Immobilière Premium · Sénégal</div>
+    <h1 class="hero-title" id="heroTitle">
+      Trouvez le bien<br>qui vous <span>correspond</span>
+    </h1>
+    <p class="hero-desc">
+      Appartements, studios et villas haut de gamme à Dakar, Mbour, Saly, Saint-Louis et partout au Sénégal. Réservez directement en quelques clics.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-hero-primary">Voir nos biens</a>
+      <a href="#contact" class="btn-hero-secondary">Nous contacter</a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">150+</div>
+      <div class="hero-stat-lbl">Biens disponibles</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">8</div>
+      <div class="hero-stat-lbl">Villes couvertes</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">500+</div>
+      <div class="hero-stat-lbl">Clients satisfaits</div>
+    </div>
+  </div>
+
+  <!-- Vignettes -->
+  <div class="hero-vignette" id="heroThumbs">
+    <div class="hero-vignette-item active-thumb" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=280&q=70" alt="">
+    </div>
+    <div class="hero-vignette-item" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=280&q=70" alt="">
+    </div>
+    <div class="hero-vignette-item" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=280&q=70" alt="">
+    </div>
+    <div class="hero-vignette-item" data-slide="3">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=280&q=70" alt="">
+    </div>
+  </div>
+
+  <!-- Badge flottant -->
+  <div class="hero-badge d-flex align-items-center gap-3">
+    <i class="bi bi-patch-check-fill"></i>
+    <div>
+      <div class="hero-badge-title">Agence certifiée</div>
+      <div class="hero-badge-val">Depuis 2018</div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <a href="#galerie" class="hero-scroll" style="text-decoration:none;">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </a>
+
+  <!-- Barre progression -->
+  <div class="hero-progress">
+    <div class="hero-progress-bar" id="progressBar"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ GALERIE ═══════════════ -->
+<section id="galerie" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag">Nos Photos</div>
+      <h2 class="section-title">Galerie de nos Biens</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-4 col-md-6 img-hover"><img src="images/pexels-fotoaibe-1571453.jpg" alt="Bien 1"></div>
+      <div class="col-lg-4 col-md-6 img-hover"><img src="images/pexels-asphotography-565324.jpg" alt="Bien 2"></div>
+      <div class="col-lg-4 col-md-6 img-hover"><img src="images/pexels-fotoaibe-1571459.jpg" alt="Bien 3"></div>
+      <div class="col-lg-4 col-md-6 img-hover"><img src="images/pexels-fotoaibe-1668860.jpg" alt="Bien 4"></div>
+      <div class="col-lg-4 col-md-6 img-hover"><img src="images/pexels-homelane-com-492179-1776574.jpg" alt="Bien 5"></div>
+      <div class="col-lg-4 col-md-6 img-hover"><img src="images/pexels-nicolae-casir-56591-205078.jpg" alt="Bien 6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services" class="py-5" style="background:#f0ede6;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag">Disponibles maintenant</div>
+      <h2 class="section-title">Nos Biens à Louer</h2>
+      <p style="color:#64748b;max-width:520px;margin:0 auto;font-size:0.95rem;line-height:1.7;">Cliquez sur "Réserver ce bien" pour envoyer votre demande directement via WhatsApp.</p>
+    </div>
+    <div class="row g-4" id="servicesContainer"></div>
+    <div class="text-center mt-5">
+      <button id="whatsappTousBtn" class="btn-whatsapp">
+        <i class="bi bi-whatsapp"></i> Envoyer toutes mes réservations
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ AVIS CLIENTS ═══════════════ -->
+<section id="temoignages" class="py-5" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag" style="justify-content:center; color:var(--or);">Ce que disent nos clients</div>
+      <h2 class="section-title" style="color:white;">Avis Clients</h2>
+      <p style="color:rgba(255,255,255,0.6); max-width:500px; margin:10px auto 0; font-size:0.95rem;">Découvrez les expériences de ceux qui ont fait confiance à Résidence Prestige</p>
+    </div>
+    
+    <div class="row g-4 justify-content-center">
+      <!-- Témoignage 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(201,162,39,0.2); border-radius:20px; padding:35px 30px; height:100%; transition:all 0.3s; backdrop-filter:blur(10px);">
+          <div class="d-flex align-items-center gap-1 mb-3">
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+          </div>
+          <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.8; font-style:italic; margin-bottom:25px;">"J'ai loué un appartement à St-Louis via Résidence Prestige. Service impeccable, logement superbe et équipe très réactive !"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="images/magui.jpeg" alt="Magui-Saliou" style="width:70px; height:70px; border-radius:50%; object-fit:cover; object-position:center 20%; border:3px solid var(--or); box-shadow:0 4px 20px rgba(201,162,39,0.4); image-rendering:crisp-edges; transform:scale(1); transition:transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <div>
+              <h6 style="color:white; margin:0; font-size:1rem; font-weight:600;">Magui-Saliou</h6>
+              <small style="color:var(--or); font-size:0.8rem;">Saint-Louis, Sénégal</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Témoignage 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(201,162,39,0.2); border-radius:20px; padding:35px 30px; height:100%; transition:all 0.3s; backdrop-filter:blur(10px);">
+          <div class="d-flex align-items-center gap-1 mb-3">
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+          </div>
+          <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.8; font-style:italic; margin-bottom:25px;">"Villa à Mbour magnifique avec piscine. Le personnel était très professionnel et l'expérience tout simplement exceptionnelle."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="images/tacko.jpeg" alt="Tacko" style="width:70px; height:70px; border-radius:50%; object-fit:cover; object-position:center 20%; border:3px solid var(--or); box-shadow:0 4px 20px rgba(201,162,39,0.4); image-rendering:crisp-edges; transform:scale(1); transition:transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <div>
+              <h6 style="color:white; margin:0; font-size:1rem; font-weight:600;">Tacko</h6>
+              <small style="color:var(--or); font-size:0.8rem;">Mbour, Sénégal</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Témoignage 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="testimonial-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(201,162,39,0.2); border-radius:20px; padding:35px 30px; height:100%; transition:all 0.3s; backdrop-filter:blur(10px);">
+          <div class="d-flex align-items-center gap-1 mb-3">
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            <i class="bi bi-star-half" style="color:var(--or); font-size:0.9rem;"></i>
+          </div>
+          <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.8; font-style:italic; margin-bottom:25px;">"Studio moderne à Saly très propre et bien situé, à quelques minutes de la plage. Je recommande vivement Résidence Prestige !"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="images/thick.jpeg" alt="Thick" style="width:70px; height:70px; border-radius:50%; object-fit:cover; object-position:center 20%; border:3px solid var(--or); box-shadow:0 4px 20px rgba(201,162,39,0.4); image-rendering:crisp-edges; transform:scale(1); transition:transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <div>
+              <h6 style="color:white; margin:0; font-size:1rem; font-weight:600;">Thick</h6>
+              <small style="color:var(--or); font-size:0.8rem;">Saly, Sénégal</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Stats des avis -->
+    <div class="row mt-5 justify-content-center">
+      <div class="col-md-8">
+        <div class="d-flex flex-wrap justify-content-center gap-4" style="background:rgba(255,255,255,0.03); border-radius:16px; padding:30px 40px; border:1px solid rgba(201,162,39,0.15);">
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:var(--or);">4.8</div>
+            <div style="color:rgba(255,255,255,0.6); font-size:0.85rem;">Note moyenne</div>
+          </div>
+          <div style="width:1px; background:rgba(255,255,255,0.1);" class="d-none d-md-block"></div>
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:var(--or);">500+</div>
+            <div style="color:rgba(255,255,255,0.6); font-size:0.85rem;">Clients satisfaits</div>
+          </div>
+          <div style="width:1px; background:rgba(255,255,255,0.1);" class="d-none d-md-block"></div>
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:var(--or);">98%</div>
+            <div style="color:rgba(255,255,255,0.6); font-size:0.85rem;">Recommandent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(201,162,39,0.15);
+  border-color: rgba(201,162,39,0.4) !important;
+}
+</style>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag">Parlons-nous</div>
+      <h2 class="section-title">Contactez-nous</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-5 col-md-6">
+        <div class="card border-0 shadow-lg h-100" style="border-radius:16px; overflow:hidden;">
+          <div class="card-body p-4" style="background:var(--nuit); color:white;">
+            <h4 class="mb-4" style="font-family:'Cormorant Garamond',serif; color:var(--or);"><i class="bi bi-envelope me-2"></i>Écrivez-nous</h4>
+            <div class="row g-2 mb-3">
+              <div class="col-6"><input type="text" id="prenom" class="form-control" placeholder="Prénom" style="background:rgba(255,255,255,0.1); border:1px solid rgba(201,162,39,0.3); color:white;"></div>
+              <div class="col-6"><input type="text" id="nom" class="form-control" placeholder="Nom" style="background:rgba(255,255,255,0.1); border:1px solid rgba(201,162,39,0.3); color:white;"></div>
+            </div>
+            <input type="text" id="objet" class="form-control mb-3" placeholder="Objet" style="background:rgba(255,255,255,0.1); border:1px solid rgba(201,162,39,0.3); color:white;">
+            <input type="email" id="email" class="form-control mb-3" placeholder="Email" style="background:rgba(255,255,255,0.1); border:1px solid rgba(201,162,39,0.3); color:white;">
+            <textarea id="message" class="form-control mb-3" rows="4" placeholder="Votre message" style="background:rgba(255,255,255,0.1); border:1px solid rgba(201,162,39,0.3); color:white; resize:none;"></textarea>
+            <button id="contactSubmit" class="btn w-100" style="background:var(--or); color:var(--nuit); font-weight:600;"><i class="bi bi-whatsapp me-2"></i>Envoyer via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-6">
+        <div class="card border-0 shadow-lg h-100" style="border-radius:16px; overflow:hidden;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3835.097382412939!2d-16.490151925890387!3d16.00844534106429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xe95565f58ec0173%3A0x42ea92a10fae548b!2sStade%20Mawade%20Wade%20-%20Medina%20Courses!5e0!3m2!1sfr!2ssn!4v1767716618938!5m2!1sfr!2ssn" allowfullscreen loading="lazy" style="width:100%; height:100%; min-height:400px; border:none;"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER PRO ═══════════════ -->
+<footer style="background:linear-gradient(180deg, #0f172a 0%, #020617 100%); color:white; padding:60px 0 30px; position:relative; overflow:hidden;">
+  <!-- Élément décoratif -->
+  <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--or), transparent);"></div>
+  
+  <div class="container position-relative" style="z-index:1;">
+    <!-- Row principale -->
+    <div class="row g-4 mb-5">
+      <!-- Logo & Description -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div style="width:50px; height:50px; background:var(--or); border-radius:10px; display:flex; align-items:center; justify-content:center;">
+            <i class="bi bi-building" style="color:var(--nuit); font-size:1.4rem;"></i>
+          </div>
+          <div>
+            <h5 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:white; margin:0;">Résidence <span style="color:var(--or);">Prestige</span></h5>
+            <small style="color:var(--or); font-size:0.65rem; letter-spacing:2px; text-transform:uppercase;">Premium Living</small>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; line-height:1.8; margin-bottom:20px;">Agence immobilière spécialisée dans la location de biens haut de gamme au Sénégal. Votre satisfaction est notre priorité depuis 2018.</p>
+        <!-- Réseaux sociaux -->
+        <div class="d-flex gap-3">
+          <a href="#" style="width:40px; height:40px; background:rgba(201,162,39,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.3s;" onmouseover="this.style.background='var(--or)'" onmouseout="this.style.background='rgba(201,162,39,0.15)'">
+            <i class="bi bi-facebook" style="color:white; font-size:1rem;"></i>
+          </a>
+          <a href="#" style="width:40px; height:40px; background:rgba(201,162,39,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.3s;" onmouseover="this.style.background='var(--or)'" onmouseout="this.style.background='rgba(201,162,39,0.15)'">
+            <i class="bi bi-instagram" style="color:white; font-size:1rem;"></i>
+          </a>
+          <a href="#" style="width:40px; height:40px; background:rgba(201,162,39,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.3s;" onmouseover="this.style.background='var(--or)'" onmouseout="this.style.background='rgba(201,162,39,0.15)'">
+            <i class="bi bi-linkedin" style="color:white; font-size:1rem;"></i>
+          </a>
+          <a href="https://wa.me/221772588531" target="_blank" style="width:40px; height:40px; background:rgba(37,211,102,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.3s;" onmouseover="this.style.background='#25D366'" onmouseout="this.style.background='rgba(37,211,102,0.2)'">
+            <i class="bi bi-whatsapp" style="color:#25D366; font-size:1rem; transition:all 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#25D366'"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation rapide -->
+      <div class="col-lg-2 col-md-6">
+        <h6 style="color:var(--or); font-size:0.9rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:20px;">Navigation</h6>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="margin-bottom:12px;"><a href="#accueil" style="color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.9rem; transition:all 0.3s; display:flex; align-items:center; gap:8px;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-chevron-right" style="font-size:0.7rem;"></i> Accueil</a></li>
+          <li style="margin-bottom:12px;"><a href="#services" style="color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.9rem; transition:all 0.3s; display:flex; align-items:center; gap:8px;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-chevron-right" style="font-size:0.7rem;"></i> Nos Biens</a></li>
+          <li style="margin-bottom:12px;"><a href="#galerie" style="color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.9rem; transition:all 0.3s; display:flex; align-items:center; gap:8px;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-chevron-right" style="font-size:0.7rem;"></i> Galerie</a></li>
+          <li style="margin-bottom:12px;"><a href="#contact" style="color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.9rem; transition:all 0.3s; display:flex; align-items:center; gap:8px;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-chevron-right" style="font-size:0.7rem;"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-3 col-md-6">
+        <h6 style="color:var(--or); font-size:0.9rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:20px;">Nos Services</h6>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="margin-bottom:12px; color:rgba(255,255,255,0.6); font-size:0.9rem; display:flex; align-items:center; gap:8px;"><i class="bi bi-check2" style="color:var(--or);"></i> Location courte durée</li>
+          <li style="margin-bottom:12px; color:rgba(255,255,255,0.6); font-size:0.9rem; display:flex; align-items:center; gap:8px;"><i class="bi bi-check2" style="color:var(--or);"></i> Location longue durée</li>
+          <li style="margin-bottom:12px; color:rgba(255,255,255,0.6); font-size:0.9rem; display:flex; align-items:center; gap:8px;"><i class="bi bi-check2" style="color:var(--or);"></i> Conciergerie</li>
+          <li style="margin-bottom:12px; color:rgba(255,255,255,0.6); font-size:0.9rem; display:flex; align-items:center; gap:8px;"><i class="bi bi-check2" style="color:var(--or);"></i> Gestion locative</li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-3 col-md-6">
+        <h6 style="color:var(--or); font-size:0.9rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:20px;">Contactez-nous</h6>
+        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(201,162,39,0.2); border-radius:12px; padding:20px;">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div style="width:35px; height:35px; background:rgba(201,162,39,0.15); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="bi bi-envelope-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            </div>
+            <div>
+              <small style="color:rgba(255,255,255,0.5); font-size:0.75rem; display:block;">Email</small>
+              <span style="color:white; font-size:0.85rem;">diagneoumar998@gmail.com</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div style="width:35px; height:35px; background:rgba(201,162,39,0.15); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="bi bi-telephone-fill" style="color:var(--or); font-size:0.9rem;"></i>
+            </div>
+            <div>
+              <small style="color:rgba(255,255,255,0.5); font-size:0.75rem; display:block;">Téléphone</small>
+              <span style="color:white; font-size:0.85rem;">+221 77 258 85 31</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:35px; height:35px; background:rgba(37,211,102,0.15); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="bi bi-whatsapp" style="color:#25D366; font-size:0.9rem;"></i>
+            </div>
+            <div>
+              <small style="color:rgba(255,255,255,0.5); font-size:0.75rem; display:block;">WhatsApp</small>
+              <span style="color:#25D366; font-size:0.85rem; font-weight:500;">Disponible 7j/7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div style="height:1px; background:linear-gradient(90deg, transparent, rgba(201,162,39,0.3), transparent); margin-bottom:30px;"></div>
+
+    <!-- Bottom row -->
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+        <p style="color:rgba(255,255,255,0.4); font-size:0.85rem; margin:0;">© 2025 Résidence Prestige. Tous droits réservés.</p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <div class="d-flex justify-content-center justify-content-md-end gap-4">
+          <a href="#" style="color:rgba(255,255,255,0.4); font-size:0.8rem; text-decoration:none; transition:all 0.3s;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Mentions légales</a>
+          <a href="#" style="color:rgba(255,255,255,0.4); font-size:0.8rem; text-decoration:none; transition:all 0.3s;" onmouseover="this.style.color='var(--or)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL RÉSERVATION -->
+<div class="modal fade" id="reservationModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border:none;border-radius:16px;overflow:hidden;">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-calendar-check me-2" style="color:var(--or);"></i>Réserver ce bien</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="padding:24px;">
+        <div class="bien-recap" id="bienRecap">
+          <h6 id="recapTitre">—</h6>
+          <small id="recapPrix">—</small>
+        </div>
+        <label>Prénom & Nom *</label>
+        <input type="text" id="resaNom" placeholder="Ex : Mamadou Diallo">
+        <label>Téléphone *</label>
+        <input type="tel" id="resaTel" placeholder="Ex : 77 000 00 00">
+        <label>Email</label>
+        <input type="email" id="resaEmail" placeholder="Ex : monmail@gmail.com">
+        <label>Date d'entrée souhaitée *</label>
+        <input type="date" id="resaDateDebut">
+        <label>Durée de location</label>
+        <select id="resaDuree" style="border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;width:100%;margin-top:4px;font-family:'Jost',sans-serif;background:white;">
+          <option value="1 mois">1 mois</option>
+          <option value="2 mois">2 mois</option>
+          <option value="3 mois">3 mois</option>
+          <option value="6 mois">6 mois</option>
+          <option value="1 an">1 an</option>
+          <option value="À discuter">À discuter</option>
+        </select>
+        <label>Message / Demandes spéciales</label>
+        <textarea id="resaMessage" rows="3" placeholder="Ex : besoin d'un parking, animaux..."></textarea>
+        <button class="btn-confirmer" id="btnConfirmerResa">
+          <i class="bi bi-whatsapp me-2"></i>Confirmer et envoyer sur WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LISTE RÉSERVATIONS -->
+<div class="modal fade" id="listeReservModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border:none;border-radius:16px;overflow:hidden;">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-calendar2-week me-2" style="color:var(--or);"></i>Mes Réservations</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="listeReservContent" style="padding:20px;">
+        <p class="text-muted text-center py-3">Aucune réservation pour l'instant.</p>
+      </div>
+      <div class="modal-footer" style="border-top:1px solid #f1f5f9;">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Fermer</button>
+        <button type="button" class="btn btn-success btn-sm" id="btnEnvoyerTout">
+          <i class="bi bi-whatsapp me-1"></i>Tout envoyer sur WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay galerie -->
+<div id="overlay"><img src="" alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── CONFIG ──────────────────────────────
+const WHATSAPP_NUMERO = "221772588531";
+const SLIDE_DURATION = 5500;
+
+// ── NAVBAR scroll ───────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('nav-solid', window.scrollY > 80);
+  nav.classList.toggle('nav-transparent', window.scrollY <= 80);
+});
+
+// ── HERO SLIDER ─────────────────────────
+const slides = document.querySelectorAll('.hero-slide');
+const thumbs = document.querySelectorAll('.hero-vignette-item');
+const progressBar = document.getElementById('progressBar');
+const titles = [
+  'Trouvez le bien<br>qui vous <span>correspond</span>',
+  'Appartements<br><span>modernes</span> à louer',
+  'Villas d\'exception<br>au <span>Sénégal</span>',
+  'Résidences<br><span>haut de gamme</span>'
+];
+let current = 0, slideTimer;
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  thumbs[current]?.classList.remove('active-thumb');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  thumbs[current]?.classList.add('active-thumb');
+  document.getElementById('heroTitle').innerHTML = titles[current];
+  resetProgress();
+}
+
+function resetProgress() {
+  clearTimeout(slideTimer);
+  progressBar.style.transition = 'none';
+  progressBar.style.width = '0%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    progressBar.style.transition = `width ${SLIDE_DURATION}ms linear`;
+    progressBar.style.width = '100%';
+  }));
+  slideTimer = setTimeout(() => goTo(current + 1), SLIDE_DURATION);
+}
+
+thumbs.forEach(t => t.addEventListener('click', () => goTo(+t.dataset.slide)));
+resetProgress();
+
+// ── DONNÉES BIENS ───────────────────────
+const services = [
+  { img:'images/chambre1.jpg', titre:'Appartement Standing — St-Louis', prix:'650 000', surface:'80 m²', chambres:'2 chambres', localisation:'Saint-Louis, centre-ville', equipements:'Cuisine équipée, climatisation, parking', desc:'Appartement moderne et lumineux en plein cœur de Saint-Louis. Idéal pour familles ou professionnels, proche des commerces.' },
+  { img:'images/chambre2.jpg', titre:'Studio Moderne — Ngor', prix:'300 000', surface:'40 m²', chambres:'1 chambre', localisation:'Ngor, proche plage', equipements:'WiFi, climatisation, cuisine américaine', desc:'Studio confortable à Ngor, à 5 min de la plage. Parfait pour un séjour seul ou en couple dans un cadre calme.' },
+  { img:'images/chambre3.jpg', titre:'Studio Moderne — Saly', prix:'500 000', surface:'60 m²', chambres:'1 chambre', localisation:'Saly, proche commerces', equipements:'Climatisation, terrasse, gardiennage 24h', desc:'Studio spacieux et sécurisé à Saly, quartier touristique prisé. Résidence avec gardien 24h/24.' },
+  { img:'images/chambre7.jpg', titre:'Villa avec Piscine — Mbour', prix:'500 000', surface:'120 m²', chambres:'3 chambres', localisation:'Mbour, quartier résidentiel', equipements:'Piscine privée, jardin, garage, groupe électrogène', desc:'Villa spacieuse avec piscine privée et grand jardin à Mbour. Idéale pour grandes familles ou vacances en groupe.' },
+  { img:'images/chambre8.jpg', titre:'Villa avec Piscine — Thiès', prix:'400 000', surface:'100 m²', chambres:'2 chambres', localisation:'Thiès, quartier résidentiel', equipements:'Piscine, parking, cuisine équipée', desc:'Jolie villa moderne avec piscine à Thiès dans un quartier calme, accès facile aux axes principaux.' },
+  { img:'images/chambre9.jpg', titre:'Villa Luxueuse — Almadies', prix:'2 500 000', surface:'200 m²', chambres:'4 chambres', localisation:'Les Almadies, Dakar', equipements:'Piscine, vue mer, domotique, sécurité 24h/24', desc:'Résidence d\'exception aux Almadies avec vue imprenable sur l\'Atlantique. Finitions haut de gamme, domotique intégrée.' }
+];
+const popularIndexes = [0, 3];
+let reservations = [], bienSelectionne = null;
+
+// ── CARTES BIENS ─────────────────────────
+const container = document.getElementById('servicesContainer');
+services.forEach((s, i) => {
+  const col = document.createElement('div');
+  col.className = 'col-lg-4 col-md-6 col-sm-12';
+  col.innerHTML = `
+    <div class="service-card">
+      ${popularIndexes.includes(i) ? '<div class="populaire-badge">⭐ Populaire</div>' : ''}
+      <img src="${s.img}" alt="${s.titre}">
+      <div class="card-body-content">
+        <h5>${s.titre}</h5>
+        <p style="color:var(--or);font-weight:700;font-size:1rem;margin-bottom:4px;">${s.prix} FCFA <span style="color:#94a3b8;font-size:0.8rem;font-weight:400;">/ mois</span></p>
+        <div class="desc-bien">
+          <div class="detail-item"><i class="bi bi-geo-alt-fill"></i><span>${s.localisation}</span></div>
+          <div class="detail-item"><i class="bi bi-house-fill"></i><span>${s.surface} — ${s.chambres}</span></div>
+          <div class="detail-item"><i class="bi bi-check-circle-fill"></i><span>${s.equipements}</span></div>
+        </div>
+        <p style="font-size:0.83rem;color:#64748b;text-align:left;line-height:1.65;margin-bottom:14px;">${s.desc}</p>
+        <button class="btn-reserver" data-index="${i}"><i class="bi bi-calendar-check me-2"></i>Réserver ce bien</button>
+      </div>
+    </div>`;
+  container.appendChild(col);
+});
+
+// ── MODAL RÉSERVATION ────────────────────
+document.addEventListener('click', e => {
+  if (e.target.closest('.btn-reserver')) {
+    const idx = e.target.closest('.btn-reserver').dataset.index;
+    bienSelectionne = services[idx];
+    document.getElementById('recapTitre').textContent = bienSelectionne.titre;
+    document.getElementById('recapPrix').textContent = bienSelectionne.prix + ' FCFA/mois — ' + bienSelectionne.localisation;
+    ['resaNom','resaTel','resaEmail','resaDateDebut','resaMessage'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('resaDuree').value = '1 mois';
+    new bootstrap.Modal(document.getElementById('reservationModal')).show();
+  }
+});
+
+document.getElementById('btnConfirmerResa').addEventListener('click', () => {
+  const nom = document.getElementById('resaNom').value.trim();
+  const tel = document.getElementById('resaTel').value.trim();
+  const email = document.getElementById('resaEmail').value.trim();
+  const dateDebut = document.getElementById('resaDateDebut').value;
+  const duree = document.getElementById('resaDuree').value;
+  const message = document.getElementById('resaMessage').value.trim();
+  if (!nom || !tel || !dateDebut) { alert('⚠️ Remplissez votre nom, téléphone et la date d\'entrée.'); return; }
+  reservations.push({ bien:bienSelectionne.titre, prix:bienSelectionne.prix, localisation:bienSelectionne.localisation, nom, tel, email, dateDebut, duree, message });
+  updateCompteur();
+  let msg = `🏠 *DEMANDE DE RÉSERVATION — Résidence Prestige*\n\n`;
+  msg += `📋 *Bien :* ${bienSelectionne.titre}\n📍 *Localisation :* ${bienSelectionne.localisation}\n💰 *Prix :* ${bienSelectionne.prix} FCFA/mois\n\n`;
+  msg += `👤 *Client :* ${nom}\n📞 *Tél :* ${tel}\n`;
+  if(email) msg += `📧 *Email :* ${email}\n`;
+  msg += `📅 *Date d'entrée :* ${dateDebut}\n⏳ *Durée :* ${duree}\n`;
+  if(message) msg += `💬 *Message :* ${message}\n`;
+  msg += `\n✅ Merci de confirmer la disponibilité.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`, '_blank');
+  bootstrap.Modal.getInstance(document.getElementById('reservationModal')).hide();
+});
+
+function updateCompteur() {
+  document.getElementById('reservCount').textContent = reservations.length;
+  const c = document.getElementById('listeReservContent');
+  if (!reservations.length) { c.innerHTML = '<p class="text-muted text-center py-3">Aucune réservation pour l\'instant.</p>'; return; }
+  c.innerHTML = reservations.map((r,i) => `
+    <div class="resa-item">
+      <button class="btn-del" onclick="supprimerResa(${i})"><i class="bi bi-trash3"></i></button>
+      <h6>${r.bien}</h6>
+      <small><i class="bi bi-person"></i> ${r.nom} &nbsp;|&nbsp; <i class="bi bi-telephone"></i> ${r.tel}</small><br>
+      <small><i class="bi bi-calendar"></i> ${r.dateDebut} — ${r.duree} &nbsp;|&nbsp; <strong style="color:var(--or)">${r.prix} FCFA/mois</strong></small>
+    </div>`).join('');
+}
+function supprimerResa(i) { reservations.splice(i,1); updateCompteur(); }
+
+function envoyerTout() {
+  if (!reservations.length) { alert('Aucune réservation à envoyer.'); return; }
+  let msg = `🏠 *RÉSERVATIONS MULTIPLES — Résidence Prestige*\n\n`;
+  reservations.forEach((r,i) => {
+    msg += `*${i+1}. ${r.bien}*\n   👤 ${r.nom} | 📞 ${r.tel}\n   📅 ${r.dateDebut} — ${r.duree} | 💰 ${r.prix} FCFA/mois\n`;
+    if(r.message) msg += `   💬 ${r.message}\n`;
+    msg += '\n';
+  });
+  msg += `✅ Merci de confirmer les disponibilités.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+document.getElementById('btnEnvoyerTout').addEventListener('click', envoyerTout);
+document.getElementById('whatsappTousBtn').addEventListener('click', envoyerTout);
+
+// ── CONTACT ──────────────────────────────
+document.getElementById('contactSubmit').addEventListener('click', () => {
+  const p = document.getElementById('prenom').value.trim();
+  const n = document.getElementById('nom').value.trim();
+  const o = document.getElementById('objet').value.trim();
+  const e = document.getElementById('email').value.trim();
+  const m = document.getElementById('message').value.trim();
+  if (!p||!n||!o||!e||!m) { alert('Veuillez remplir tous les champs.'); return; }
+  window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(`Bonjour, je suis ${p} ${n}.\n\nObjet: ${o}\nEmail: ${e}\n\nMessage: ${m}`)}`, '_blank');
+});
+
+// ── GALERIE OVERLAY ──────────────────────
+const overlay = document.getElementById('overlay');
+document.querySelectorAll('#galerie img').forEach(img => {
+  img.addEventListener('click', () => { overlay.querySelector('img').src = img.src; overlay.classList.add('active'); });
+});
+overlay.addEventListener('click', () => overlay.classList.remove('active'));
+</script>
+</body>
+</html>
